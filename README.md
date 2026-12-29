@@ -1,29 +1,29 @@
 # Sketyr
 
-Estudio de boceto rápido, exploración de siluetas, perfiles y diseño conceptual de personajes sobre **lienzo infinito**, parte de **KeoH Game Suite** (`dev.sketyr.studio`).
+Quick sketching, silhouette exploration, profile studies, and character ideation studio on an **infinite canvas**, part of **KeoH Game Suite** (`dev.sketyr.studio`).
 
-Consulta la especificación completa en [`../docs/sketyr-prd-and-architecture.md`](../docs/sketyr-prd-and-architecture.md).
+See the full specification in [`../docs/sketyr-prd-and-architecture.md`](../docs/sketyr-prd-and-architecture.md).
 
-## Características (v0.1.0)
+## Features (v0.1.0)
 
-- **Lienzo infinito y renderizado WebGL2**: almacenamiento disperso por tiles `512×512` RGBA8 premultiplicados, frustum culling, cámara infinita (`pan`, `zoom`, `rotation`, `flipX`), papel cálido por defecto (`#e8e4da`) con grano procedural y rejilla adaptativa.
-- **Motor de pinceles (`crates/sketyr-core`)**: 8 presets de fábrica (lápiz grafito negro por defecto), estabilizador *lazy mouse*, entrada dual (presión/inclinación de tableta o fallback por velocidad para ratón), *scatter* determinista, grano en coordenadas de mundo, editor paramétrico e importación/exportación JSON.
-- **Simetría e ideación**: simetría lineal libre / 2 puntos y radial `2..16` con kaleidoscopio, *Lasso Fill* (añadir / `Alt` restar), transformación rápida bilineal con gizmo, Test de silueta (`V`), guías horizontales y regla de `N` cabezas (5/6/7/8).
-- **Capas y referencias**: pila plana con `Alpha Lock`, `Clipping Mask`, modos `Normal`/`Multiply`/`Screen`/`Overlay`, *Merge Down*, tinte no destructivo *Blue Pencil*, referencias flotantes estilo PureRef (drag & drop PNG/JPG/WebP), Modo Zen (`Tab`) y popover rápido bajo el cursor.
-- **Formato `.sketyr` y exportación**: contenedor ZIP con `project.json`, `tiles/`, `references/` y `preview.png` (guardas de seguridad y escritura atómica `.tmp` → `rename`), auto-guardado y recuperación cada 60 s, aviso de cambios sin guardar al cerrar, *Export Frames*, PNG compuesto, PNG por capas separadas (*cutouts*) y portapapeles (Wayland/X11).
-- **Integración Linux / GameSuite**: frameless obsidian `#0d1017` con barra de menús estándar de la suite e iconos SVG con tooltips, `StartupWMClass=dev.sketyr.studio`, icono SVG escalable + hicolor PNG, MIME `application/x-sketyr` con apertura directa desde CLI/escritorio, y CI + `release-please` (`.deb`, `.rpm`, `.AppImage` + `SHA256SUMS.txt`).
+- **Infinite canvas and WebGL2 rendering**: sparse `512×512` premultiplied RGBA8 tile storage, frustum culling, infinite camera (`pan`, `zoom`, `rotation`, `flipX`), default warm paper (`#e8e4da`) with procedural grain, and adaptive grid.
+- **Brush engine (`crates/sketyr-core`)**: 8 built-in presets (black graphite pencil by default), *lazy mouse* stabilizer, dual input (tablet pressure/tilt or mouse velocity fallback), deterministic *scatter*, world-space paper grain, parametric editor, and JSON import/export.
+- **Symmetry and ideation**: free / 2-point linear symmetry and `2..16` radial symmetry with kaleidoscope mode, *Lasso Fill* (add / `Alt` subtract), quick bilinear transform with gizmo, Silhouette Test (`V`), horizontal guides, and `N`-head proportion rulers (5/6/7/8).
+- **Layers and references**: flat layer stack with `Alpha Lock`, `Clipping Mask`, `Normal`/`Multiply`/`Screen`/`Overlay` blend modes, *Merge Down*, non-destructive *Blue Pencil* tint, floating PureRef-style references (drag & drop PNG/JPG/WebP), Zen Mode (`Tab`), and quick cursor popover.
+- **`.sketyr` format and export**: ZIP container with `project.json`, `tiles/`, `references/`, and `preview.png` (safety guards and atomic `.tmp` → `rename` writes), 60 s auto-save and recovery, unsaved changes prompt on close, *Export Frames*, composite PNG, per-layer cutout PNGs, and clipboard copy (Wayland/X11).
+- **Linux / GameSuite integration**: frameless obsidian `#0d1017` shell with the suite's standard menubar and SVG icons with tooltips, `StartupWMClass=dev.sketyr.studio`, scalable SVG icon + hicolor PNGs, `application/x-sketyr` MIME association with direct CLI/desktop file opening, and CI + `release-please` (`.deb`, `.rpm`, `.AppImage` + `SHA256SUMS.txt`).
 
-## Comandos
+## Commands
 
 ```bash
-make install      # Instala dependencias JS/TS (incluye wasm-pack local)
-make icons        # Genera iconos PNG/ICO/SVG con Pillow
-make build-wasm   # Compila crates/sketyr-wasm -> src/wasm-pkg/
-make web          # Arranca solo la app web en http://localhost:1480
-make dev          # Arranca la app de escritorio Tauri (:1480)
+make install      # Install JS/TS dependencies (including local wasm-pack)
+make icons        # Generate PNG/ICO/SVG icons with Pillow
+make build-wasm   # Compile crates/sketyr-wasm -> src/wasm-pkg/
+make web          # Run only the web app on http://localhost:1480
+make dev          # Launch the Tauri desktop app (:1480)
 make check        # cargo check --workspace
-make test         # cargo test --workspace + Vitest (cobertura)
-make build        # Compila WASM + build de producción Angular
-make build-tauri  # Compila WASM (release) + binario nativo Tauri
-make bundle       # Empaqueta instaladores Linux (.deb, .rpm, .AppImage)
+make test         # cargo test --workspace + Vitest (coverage)
+make build        # Build WASM + Angular production bundle
+make build-tauri  # Build WASM (release) + native Tauri binary
+make bundle       # Package Linux installers (.deb, .rpm, .AppImage)
 ```
