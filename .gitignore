@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.angular/
+coverage/
+target/
+src/wasm-pkg/
+*.sketyr.tmp
+.DS_Store
